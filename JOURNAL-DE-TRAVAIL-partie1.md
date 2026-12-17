@@ -35,8 +35,8 @@ Une ligne par étape de la partie 1 (étapes 0 à 3). Le statut prend l'une des 
 | Étape | Tâche | Responsable principal | Aide apportée par | Statut | Commits (hash courts) |
 |---|---|---|---|---|---|
 | 0 | Installation FlightPHP, layout, header, footer, extraction du CSS (`style.css`), chemins `/assets/images` | 2 | Claude IA | terminé | 52 files changed, 648 insertions(+), 376 deletions(-). note : on a changé de base pour flight |
-| 1 | Table `categorie`, menu, bande, vignettes et footer issus de la base | | | | |
-| 2 | Table `produit`, page `/produits` et filtre par catégorie, nouveautés de l'accueil | | | | |
+| 1 | Table `categorie`, menu, bande, vignettes et footer issus de la base | 1 |  | terminé |  |
+| 2 | Table `produit`, page `/produits` et filtre par catégorie, nouveautés de l'accueil| 2 | | terminé | 18 files changed, 169 insertions(+), 32 deletions(-) |
 | 3 | Fiche produit dynamique (prix, quantité et total), produits similaires | | | | |
 
 ---
