@@ -18,7 +18,7 @@
 
 <div class="bande">
 <div class="bande-liste">
-<span>Femmes</span><span>Hommes</span><span>Enfants</span><span>Accessoires</span>
+<?php foreach ($categories as $c): ?><span><?= htmlspecialchars($c['nom']) ?></span><?php endforeach; ?>
 </div>
 </div>
 
@@ -28,36 +28,21 @@
 <p class="intro">Chaque univers a sa collection, ses coupes et ses nouveautés de la saison.</p>
 </div>
 <div class="grille-categories">
-<a href="/#femmes" class="categorie"><img src="/assets/images/women-01.jpg" alt="Femmes" class="categorie-image"><span class="categorie-legende"><span class="categorie-nom">Femmes</span><span class="categorie-numero">01</span></span></a>
-<a href="/#hommes" class="categorie"><img src="/assets/images/men-02.jpg" alt="Hommes" class="categorie-image"><span class="categorie-legende"><span class="categorie-nom">Hommes</span><span class="categorie-numero">02</span></span></a>
-<a href="/#enfants" class="categorie"><img src="/assets/images/kid-01.jpg" alt="Enfants" class="categorie-image"><span class="categorie-legende"><span class="categorie-nom">Enfants</span><span class="categorie-numero">03</span></span></a>
-<a href="#" class="categorie"><img src="/assets/images/baner-right-image-04.jpg" alt="Accessoires" class="categorie-image"><span class="categorie-legende"><span class="categorie-nom">Accessoires</span><span class="categorie-numero">04</span></span></a>
+<?php foreach ($categories as $i => $c): ?>
+<a href="/categorie/<?= $c['id'] ?>" class="categorie"><img src="/assets/images/<?= htmlspecialchars($c['image']) ?>" alt="<?= htmlspecialchars($c['nom']) ?>" class="categorie-image"><span class="categorie-legende"><span class="categorie-nom"><?= htmlspecialchars($c['nom']) ?></span><span class="categorie-numero">0<?= $i + 1 ?></span></span></a>
+<?php endforeach; ?>
 </div>
 </section>
 
 <section id="nouveautes" class="section-nouveautes">
 <h2 class="titre-nouveautes">Les nouveautés</h2>
 
-<div id="femmes" class="rangee">
-<div class="categorie"><h3 class="rangee-titre">Femmes</h3><p class="rangee-texte">Des détails soignés, du jour au soir.</p><a href="#" class="rangee-lien">Tout voir</a></div>
-<a href="#" class="carte"><img src="/assets/images/women-01.jpg" alt="New Green Jacket" class="carte-image"><span class="carte-legende"><span class="carte-nom">New Green Jacket</span><span class="carte-prix">$75.00</span></span></a>
-<a href="#" class="carte"><img src="/assets/images/women-02.jpg" alt="Classic Dress" class="carte-image"><span class="carte-legende"><span class="carte-nom">Classic Dress</span><span class="carte-prix">$45.00</span></span></a>
-<a href="#" class="carte"><img src="/assets/images/women-03.jpg" alt="Spring Collection" class="carte-image"><span class="carte-legende"><span class="carte-nom">Spring Collection</span><span class="carte-prix">$130.00</span></span></a>
+<?php foreach ($categories as $c): ?>
+<div class="rangee">
+<div class="categorie"><h3 class="rangee-titre"><?= htmlspecialchars($c['nom']) ?></h3><p class="rangee-texte"><?= htmlspecialchars($c['description']) ?></p><a href="/categorie/<?= $c['id'] ?>" class="rangee-lien">Tout voir</a></div>
+<?php foreach ($nouveautes[$c['id']] as $p): include __DIR__ . '/partials/carte.php'; endforeach; ?>
 </div>
-
-<div id="hommes" class="rangee">
-<div class="categorie"><h3 class="rangee-titre">Hommes</h3><p class="rangee-texte">Des basiques solides et quelques audaces.</p><a href="#" class="rangee-lien">Tout voir</a></div>
-<a href="#" class="carte"><img src="/assets/images/men-01.jpg" alt="Classic Spring" class="carte-image"><span class="carte-legende"><span class="carte-nom">Classic Spring</span><span class="carte-prix">$120.00</span></span></a>
-<a href="#" class="carte"><img src="/assets/images/men-02.jpg" alt="Air Force 1 X" class="carte-image"><span class="carte-legende"><span class="carte-nom">Air Force 1 X</span><span class="carte-prix">$90.00</span></span></a>
-<a href="#" class="carte"><img src="/assets/images/men-03.jpg" alt="Love Nana '20" class="carte-image"><span class="carte-legende"><span class="carte-nom">Love Nana ‘20</span><span class="carte-prix">$150.00</span></span></a>
-</div>
-
-<div id="enfants" class="rangee-fin">
-<div class="categorie"><h3 class="rangee-titre">Enfants</h3><p class="rangee-texte">Confortable, résistant, prêt pour la récré.</p><a href="#" class="rangee-lien">Tout voir</a></div>
-<a href="#" class="carte"><img src="/assets/images/kid-01.jpg" alt="School Collection" class="carte-image"><span class="carte-legende"><span class="carte-nom">School Collection</span><span class="carte-prix">$80.00</span></span></a>
-<a href="#" class="carte"><img src="/assets/images/kid-02.jpg" alt="Summer Cap" class="carte-image"><span class="carte-legende"><span class="carte-nom">Summer Cap</span><span class="carte-prix">$12.00</span></span></a>
-<a href="#" class="carte"><img src="/assets/images/kid-03.jpg" alt="Classic Kid" class="carte-image"><span class="carte-legende"><span class="carte-nom">Classic Kid</span><span class="carte-prix">$30.00</span></span></a>
-</div>
+<?php endforeach; ?>
 </section>
 
 <section class="section-cuir">

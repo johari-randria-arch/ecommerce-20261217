@@ -481,3 +481,15 @@ a:hover { color: var(--accent); }
 }
 .categorie:nth-child(even) { margin-top: 56px; }
 .cuir-photo:nth-child(even) { margin-top: 48px; }
+
+/* Page liste des produits */
+.liste-entete, .liste { max-width: 1280px; margin: 0 auto; padding: 40px 40px 24px; }
+.liste { padding-bottom: 96px; }
+.fil { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--discret); margin-bottom: 28px; }
+.liste-titre { margin: 0; font-family: var(--titre); font-weight: 400; font-size: clamp(48px, 8vw, 92px); line-height: 1; }
+.onglets { display: flex; flex-wrap: wrap; gap: 10px 32px; margin-top: 48px; padding: 14px 0; border-top: 1.5px solid var(--texte); border-bottom: 1px solid #CFC5B5; }
+.onglets .actif { font-weight: 700; color: var(--accent); border-bottom: 2px solid var(--accent); }
+.grille-produits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 48px 28px; }
+.grille-produits .carte:nth-child(3n+2) { margin-top: 56px; }
+.grille-produits .carte-nom { font-size: 24px; }
+.rangee:last-child { border-bottom: 1.5px solid var(--texte); }
