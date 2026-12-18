@@ -11,7 +11,8 @@ class ProduitController extends Controller
     {
         $produits = (new ProduitModel(Flight::db()))->findAll();
         $this->page('produits', ['titre' => 'Produits', 'produits' => $produits, 'active' => null]);
-    }
+    }    public function findSimilaires(int $id, int $idCategorie, int $limite): array
+
 
     public function categorie(string $id): void
     {
@@ -23,5 +24,17 @@ class ProduitController extends Controller
         }
         $produits = (new ProduitModel(Flight::db()))->findByCategorie((int) $id);
         $this->page('produits', ['titre' => $categorie['nom'], 'produits' => $produits, 'active' => (int) $id]);
+    }
+
+    public function fiche(string $id): void
+    {
+        $model = new ProduitModel(Flight::db());
+        $produit = $model->findFiche((int) $id);
+        if ($produit === null) {
+            Flight::notFound();
+            return;
+        }
+        $similaires = $model->findSimilaires($produit['id'], $produit['categorie_id'], 3);
+        $this->page('fiche', ['titre' => $produit['nom'], 'produit' => $produit, 'similaires' => $similaires]);
     }
 }
