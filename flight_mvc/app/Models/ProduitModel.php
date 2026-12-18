@@ -1,52 +1,50 @@
 <?php
-namespace App\Models;
+namespace App\Controllers;
 
-use PDO;
+use App\Models\CategorieModel;
+use App\Models\ProduitModel;
+use Flight;
 
-class ProduitModel
+class ProduitController extends Controller
 {
-    public function __construct(private PDO $db) {}
-
-    public function findAll(): array
+    public function index(): void
     {
-        return $this->db->query('SELECT * FROM produit ORDER BY id')->fetchAll();
+        $produits = (new ProduitModel(Flight::db()))->findAll();
+        $this->page('produits', [
+            'titre'    => 'Produits',
+            'produits' => $produits,
+            'active'   => null,
+        ]);
     }
 
-    public function findByCategorie(int $idCategorie): array
+    public function categorie(string $id): void
     {
-        $st = $this->db->prepare('SELECT * FROM produit WHERE categorie_id = ? ORDER BY id');
-        $st->execute([$idCategorie]);
-        return $st->fetchAll();
+        $categorie = (new CategorieModel(Flight::db()))->find((int) $id);
+        if ($categorie === null) {
+            Flight::notFound();
+            return;
+        }
+        $produits = (new ProduitModel(Flight::db()))->findByCategorie((int) $id);
+        $this->page('produits', [
+            'titre'    => $categorie['nom'],
+            'produits' => $produits,
+            'active'   => (int) $id,
+        ]);
     }
 
-    public function findDerniers(int $idCategorie, int $limite): array
+    public function fiche(string $id): void
     {
-        $st = $this->db->prepare('SELECT * FROM produit WHERE categorie_id = ? ORDER BY id DESC LIMIT ?');
-        $st->execute([$idCategorie, $limite]);
-        return $st->fetchAll();
-    }
-
-    public function findFiche(int $id): ?array
-    {
-        $st = $this->db->prepare(
-            'SELECT p.*, c.nom AS categorie_nom
-             FROM produit p
-             JOIN categorie c ON c.id = p.categorie_id
-             WHERE p.id = ?'
-        );
-        $st->execute([$id]);
-        return $st->fetch() ?: null;
-    }
-
-    public function findSimilaires(int $id, int $idCategorie, int $limite): array
-    {
-        $st = $this->db->prepare(
-            'SELECT * FROM produit
-             WHERE id != ?
-             ORDER BY (categorie_id = ?) DESC, id DESC
-             LIMIT ?'
-        );
-        $st->execute([$id, $idCategorie, $limite]);
-        return $st->fetchAll();
+        $model = new ProduitModel(Flight::db());
+        $produit = $model->findFiche((int) $id);
+        if ($produit === null) {
+            Flight::notFound();
+            return;
+        }
+        $similaires = $model->findSimilaires($produit['id'], $produit['categorie_id'], 3);
+        $this->page('fiche', [
+            'titre'      => $produit['nom'],
+            'produit'    => $produit,
+            'similaires' => $similaires,
+        ]);
     }
 }
